@@ -4,15 +4,16 @@ icon: "key"
 description: "Create and manage API tokens for programmatic access to your Factory Flow organization."
 ---
 
-API Tokens allow external systems to read analytics data from your Factory Flow organization programmatically.
+API tokens let your own software use the [Factory Flow API](/api/introduction): to send machine data (for example from Node-RED or a script), or to read data into tools such as Power BI.
 
 To create a token:
 1. Click **New Token**.
-2. Give it a descriptive name so you know what it's used for (e.g. "Power BI Dashboard" or "ERP Integration").
-3. Click **Create** and copy the token immediately — it is only shown once.
+2. Name it after what will use it (for example "Node-RED Line 2" or "Power BI").
+3. Set its permissions. Choose **Read & Write** to send machine data.
+4. Click **Create** and copy the token. It's only shown once.
 
 <Warning>
-  Treat API tokens like passwords. Anyone with a token can read your organization's analytics data. Do not share tokens or commit them to source control. If a token is compromised, delete it and create a new one immediately.
+  Treat API tokens like passwords. Anyone with a token can use it to access your organization's data. Do not share tokens or commit them to source control. If a token is compromised, delete it and create a new one immediately.
 </Warning>
 
 <Frame>

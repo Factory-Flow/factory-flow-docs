@@ -113,6 +113,7 @@
                 "group": "Get Started",
                 "pages": [
                   "gateway/overview",
+                  "gateway/quickstart",
                   "gateway/registration"
                 ]
               },

@@ -96,7 +96,7 @@ Answering `y` sets `TRUSTED_PROXIES` in `.env` to cover the standard private add
 TRUSTED_PROXIES=10.0.0.0/8,172.16.0.0/12,192.168.0.0/16
 ```
 
-This intentionally covers the full RFC 1918 range rather than a single detected subnet — Docker can reassign the specific bridge subnet on container or network recreation, so pinning to one address would be fragile. This includes the default Docker bridge, the VM host bridges used by Docker Desktop on macOS (e.g. `192.168.64.x` on UTM/Parallels), and typical corporate/datacenter ranges.
+This covers all private address ranges on purpose, because Docker can change its internal subnet when containers are recreated.
 
 ### Changing After Installation
 
@@ -127,15 +127,6 @@ The two are independent and can coexist: for example, exposing an admin UI publi
 If this server has no public domain — for example, it's only reachable on a local network by [Factory Flow Gateway](/gateway/overview) machines — Let's Encrypt isn't an option, and a plain self-signed certificate would need to be re-trusted by hand on every gateway machine each time it's renewed.
 
 `./factoryflow cert` automates this with a private CA instead: each gateway machine trusts that CA once, and every server certificate issued afterward is trusted automatically — no re-trusting needed on renewal.
-
-| Command | What it does |
-|---------|---------------|
-| `cert init [--san=host1,host2,...]` | One-time setup. Generates a private CA (or reuses one you've placed at `./certs/ca.pem` + `ca.key` beforehand, e.g. an internal/corporate root CA), issues a server certificate for the given SANs, enables HTTPS, and restarts the app container. |
-| `cert issue [--san=host1,host2,...]` | Issues a new server certificate from the existing CA. Reuses the current certificate's SANs if `--san` is omitted. Only reloads Nginx — no downtime. |
-| `cert show` | Prints the current server certificate's subject, issuer, SAN, and days until expiry, plus the CA's subject, expiry, and SHA-256 fingerprint. |
-| `cert export [path]` | Copies `ca.pem` (never `ca.key`) to a local path (default `./factoryflow-ca.pem`) and prints its SHA-256 fingerprint, for transfer to a gateway machine. |
-| `cert trust` | Prints step-by-step instructions for trusting this server on a gateway machine. |
-| `cert rotate-ca [--san=host1,host2,...]` | Regenerates the CA (with a confirmation prompt) and reissues the server certificate. Breaks trust on every gateway until each is re-pointed at the new `ca.pem`. |
 
 ### Quick Start
 
@@ -187,4 +178,4 @@ If this server has no public domain — for example, it's only reachable on a lo
   There is deliberately no command or endpoint that serves the CA certificate for a gateway to download directly over the network. Fetching a CA certificate over an unauthenticated connection is a MITM bootstrap risk — anything on the network path (ARP spoofing, a rogue access point, DNS spoofing) could hand back an attacker's own CA instead, and the gateway would silently trust it from then on. Always transfer the file manually and verify its fingerprint, the same pattern tools like `kubeadm join` use.
 </Warning>
 
-`./certs/ca.key` never needs to leave the server — only `ca.pem` is copied to gateway machines. See [CLI Reference](/self-hosted/cli-reference#certificates) for the full command reference, including `cert rotate-ca`.
+`./certs/ca.key` never needs to leave the server — only `ca.pem` is copied to gateway machines. See [CLI Reference → Certificates](/self-hosted/cli-reference#certificates) for every `cert` command, including `cert rotate-ca`.

@@ -4,117 +4,110 @@ icon: "life-buoy"
 description: "Fix common connection problems, by protocol."
 ---
 
-Start with the [logs](/gateway/logs) for the connection: open it and check its log panel for the exact error. Then work through the checks for its protocol below.
+Open the connection and check its log panel for the exact error. Then work through the checks below.
 
-## MQTT
+## Check These First
 
-**Connection fails to connect**
-- Confirm the broker URL and port are correct and reachable from the gateway machine.
-- Check username/password if the broker requires authentication.
-- If TLS is enabled, confirm the broker's certificate is trusted, or supply the correct CA certificate.
-- Confirm no firewall is blocking outbound traffic to the broker port.
+Most connection problems come down to one of these, whatever the protocol:
 
-## WebSocket
+- **Address**: the host, port, or URL is exactly what the device or server uses.
+- **Network**: the device is reachable from the gateway PC, and no firewall on the PC or the network blocks the port.
+- **Sign-in**: the username, password, token, or API key is correct and hasn't expired.
+- **TLS**: if TLS is on, the server's certificate is trusted, or you've added the right CA certificate.
 
-**Connection fails or no messages arrive**
-- Confirm the server URL (`ws://` or `wss://`) is correct and reachable from the gateway machine.
-- Check authentication and any headers the server requires during the handshake.
-- If the server needs a subscription message before it sends data, confirm the stream's **Subscription message** is exactly what the server expects.
-- If messages arrive but a stream stays empty, check its **Match field** and **Match value** against a real message in the Explore browser.
-
-## Modbus
-
-**Connection fails to connect**
-- Check that the host, port, and Unit ID match your device's configuration.
-- Confirm the selected mode (TCP or RTU) matches how the device is actually connected.
-- Check that no firewall on the gateway machine or network is blocking the connection.
-- For TCP with TLS enabled, confirm the certificate configuration is correct — remember TLS only applies in TCP mode.
-
-## Siemens S7
-
-**Connection fails to connect**
-- Confirm the host is reachable and port `102` isn't blocked by a firewall.
-- Confirm the **PLC family** (or rack and slot) matches the PLC. S7-1200/1500 CPUs are in slot 1 and S7-300 CPUs in slot 2; S7-400 slots depend on the rack layout.
-- Confirm **PUT/GET access** is enabled in the CPU's protection settings in TIA Portal.
-
-**Reads fail or return wrong values**
-- Turn off **Optimized block access** on the data block, then download it to the PLC again. Optimized blocks don't have fixed offsets, so they can't be read by address.
-- Confirm the data block number, offset, and data type match the block's layout.
+If those all check out, look for your protocol below.
 
 ## OPC-UA
 
 **Fails with a security error**
-- Confirm the **Security Policy** matches what the server expects — a mismatch is the most common cause of this error.
-- Confirm the **Security Mode** (`None`, `Sign`, `SignAndEncrypt`) is set to what the server requires.
-- If Security Mode is `Sign` or `SignAndEncrypt`, confirm the client certificate, private key, and key password are all correct.
-- Check the endpoint URL is exactly what the server publishes — some servers expose multiple endpoints with different security requirements.
+- **Security policy** must match what the server expects. A mismatch is the most common cause.
+- **Security mode** must match what the server requires. For `Sign` or `SignAndEncrypt`, check the client certificate, private key, and key password.
+- Use the endpoint URL exactly as the server publishes it. Some servers have several endpoints with different security settings.
+
+## Siemens S7
+
+**Can't connect**
+- Port `102` must be open.
+- The **PLC family** (or rack and slot) must match the PLC: S7-1200/1500 CPUs are in slot 1, S7-300 CPUs in slot 2.
+- **PUT/GET access** must be enabled in the CPU's protection settings in TIA Portal.
+
+**Reads fail or return wrong values**
+- Turn off **Optimized block access** on the data block, then download it to the PLC again.
+- Check the data block number, offset, and data type against the block's layout.
+
+## Modbus
+
+**Can't connect**
+- The **Unit ID** must match the device.
+- The **Mode** (TCP or RTU) must match how the device is connected. TLS only works in TCP mode.
+
+## EtherNet/IP
+
+**Can't connect**
+- Port `44818` must be open.
+- The **Slot** must match where the processor sits in the rack. A wrong slot is a common cause on ControlLogix.
+- For simulators or third-party devices, turn on **Use unconnected messaging**.
 
 ## MTConnect
 
 **No data appearing**
-- Confirm the agent URL is correct and reachable from the gateway machine.
-- If you set a device name filter, confirm it exactly matches a device the agent serves.
-- Try toggling **Use Sample Endpoint** — some agents behave differently between `sample` and `current`.
-- If the agent is served over HTTPS, confirm the TLS/certificate settings are correct.
+- If you set a **Device name**, it must exactly match a device the agent serves.
+- Try switching **Use sample endpoint** on or off. Some agents behave differently between the two.
+
+## FOCAS
+
+**Can't connect**
+- FOCAS only runs on Windows and Linux.
+- **Settings → Connections** must show the FOCAS library as found.
+- The CNC controller must be set up to accept Ethernet connections.
+
+## MQTT
+
+**Can't connect**
+- If the broker requires sign-in, check the username and password.
+- The **Client ID** must be unique on the broker. Two clients with the same ID disconnect each other.
+
+## WebSocket
+
+**No messages arrive**
+- If the server needs a **Subscription message** before it sends data, it must be exactly what the server expects.
+- If messages arrive but a stream stays empty, compare its **Match field** and **Match value** with a real message in Explore.
 
 ## HTTP
 
 **Poll mode returns no data or errors**
-- Confirm the base URL and each endpoint's path, method, and response format match what the target API actually returns.
-- Check authentication settings (bearer token, API key, or basic auth) are correct and not expired.
-- For HTTPS URLs, confirm TLS/certificate settings are correct.
+- Each endpoint's path, method, and response format must match what the API returns.
 
 **Webhook mode isn't receiving data**
-- Confirm **Allow network requests** is enabled and the correct LAN interface is selected if the sender is on your local network.
-- Use the **External reachability** test to confirm the webhook can actually be reached from outside the gateway machine.
-- Confirm the sending system is posting to the correct endpoint path and using the correct auth secret.
+- Turn on **Allow network requests** and select the right network interface if the sender is on your network.
+- Run the **External reachability** test.
+- The sending system must post to the right endpoint path, with the right secret.
 
 ## GraphQL
 
-**Poll returns no data or errors**
-- Confirm the endpoint URL is correct and reachable from the gateway machine.
-- Validate the query and variables against the target API's schema — a malformed query typically returns a GraphQL error payload rather than a connection failure.
-- Check authentication settings (bearer token, API key, or basic auth) are correct and not expired.
-- For HTTPS endpoints, confirm TLS/certificate settings are correct.
+**Returns no data or errors**
+- Check the query and variables against the API's schema. A bad query usually returns a GraphQL error rather than a connection failure.
 
 ## SQL Server, PostgreSQL, MySQL
 
-**Connection or test fails**
-- Confirm the host, port, and database name, and that the server accepts network connections from the gateway machine.
+**Can't connect**
+- The database server must accept network connections from the gateway PC.
 - For a SQL Server named instance, enter the **Instance name** and make sure the SQL Browser service is running.
-- Check the username and password, and that the account can read the tables your queries use.
+- The account must be able to read the tables your queries use.
 
 **A query is refused or returns nothing**
-- Queries must be a single read (`SELECT`). Anything else is refused before it reaches the database.
-- If the query returns no rows, check its conditions. Mappings read the **first row**, so set **Newest first by** to a timestamp column to get the latest reading.
-- If a query takes too long, it's cancelled after the **Query timeout**.
+- Queries must be a single `SELECT`. Anything else is refused.
+- If a query returns no rows, check its conditions. Mappings read the **first row**, so set **Newest first by** to a timestamp column to get the latest reading.
+- Queries that run longer than the **Query timeout** are cancelled.
 
 **Test warns the account can write**
-- The gateway still only reads, but switch to a read-only database account.
+- The gateway still only reads, but switch to a read-only account.
 
 ## InfluxDB
 
-**Connection or test fails**
-- Confirm the URL and that the **Version** matches the server: 1.x uses InfluxQL, 2.x uses Flux, and 3 uses SQL.
-- On 2.x, confirm the **Organization**; on 1.x and 3, confirm the **Database**.
-- Check the API token (or, on 1.x, the username and password) is valid and has read access.
+**Can't connect**
+- The **Version** must match the server: 1.x uses InfluxQL, 2.x uses Flux, and 3 uses SQL.
+- On 2.x, check the **Organization**. On 1.x and 3, check the **Database**.
 
 **A query is refused**
 - InfluxQL queries must be a `SELECT` or `SHOW`. Flux queries can't call `to()` or import packages that write or send data.
-
-## FOCAS
-
-**Connection fails to connect**
-- Confirm the host, port, and connection timeout are correct for the CNC controller.
-- New FOCAS connections are temporarily unavailable (**Coming soon**).
-- Confirm you're running on Windows or Linux. FOCAS is not supported on other platforms.
-- Check **Settings → Connections** to confirm the app detects a valid FOCAS library at the configured directory.
-- Confirm the CNC controller is configured to accept Ethernet/TCP-IP connections.
-
-## EtherNet/IP
-
-**Connection fails to connect**
-- Confirm the host is correct and reachable from the gateway machine on port `44818`.
-- Confirm the **Slot** number matches where the processor module actually sits in the PLC's rack — an incorrect slot is a common cause of connection failures on chassis-based controllers like ControlLogix.
-- Confirm no firewall on the gateway machine or network is blocking the connection.
-- For simulators or third-party devices that don't support connected messaging, turn on **Use unconnected messaging**.

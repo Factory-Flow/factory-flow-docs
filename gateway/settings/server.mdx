@@ -5,20 +5,9 @@ icon: "server"
 description: "Connect the gateway to Factory Flow, and see its connection, license, and details."
 ---
 
-What this section shows depends on whether the gateway is already connected to a Factory Flow server.
-
 ## Initial Setup
 
-Before the gateway is connected, the section shows a **Connect to Factory Flow** form:
-
-| Field | Description |
-|-------|-------------|
-| **Where is your Factory Flow?** | Choose **Factory Flow Cloud** (the default) or **Self-hosted**. |
-| **Server URL** | Self-hosted only. The URL of your own Factory Flow server. |
-| **CA certificate** (optional) | Self-hosted only. Only needed when your server's TLS certificate was issued by an internal/private CA rather than a publicly trusted one. |
-| **Gateway token** | Paste the token (starts with `gw_`) from the Factory Flow app. This links the gateway to a specific gateway record in your organization. |
-
-Click **Connect Gateway** to finish. See [Registration](/gateway/registration) for the full walkthrough, including how to transfer a private CA certificate safely.
+Until the gateway is connected, this section shows the **Connect to Factory Flow** form. See [Registration](/gateway/registration) for how to fill it in.
 
 ## Connection Overview
 
@@ -49,6 +38,11 @@ Below that is a row of summary details:
 | **Expires in _N_d** | The license expires within 30 days. A warning banner is shown. |
 | **Expired** | The license has passed its expiry date. A warning banner is shown. |
 | **Invalid** | The license could not be validated. A warning banner is shown. |
+
+<Frame>
+  <img className="block dark:hidden" src="/images/gateway/license-warning-banner.png" alt="License warning banner shown when the license is expiring, expired, or invalid" />
+  <img className="hidden dark:block" src="/images/gateway/license-warning-banner-dark.png" onError={(e) => { e.currentTarget.src = "/images/gateway/license-warning-banner.png"; }} alt="License warning banner shown when the license is expiring, expired, or invalid" />
+</Frame>
 
 ## Connection
 

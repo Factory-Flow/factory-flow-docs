@@ -1,0 +1,102 @@
+---
+title: "Quick Start"
+icon: "rocket"
+description: "Install Factory Flow Gateway and get your first machine sending data to Factory Flow."
+---
+
+Follow these steps to go from nothing to live data from your first machine.
+
+**Before you start, you'll need:**
+
+- A Factory Flow **Admin** account.
+- The machine already created in Factory Flow. See [Machines](/configure/machines).
+- A Windows, macOS, or Linux PC that can reach the machine over the network.
+- The machine's address, port, and protocol (for example OPC-UA or Modbus). Your machine builder, integrator, or IT team can usually tell you these.
+
+<Steps>
+  <Step title="Create a gateway in Factory Flow">
+    In the Factory Flow web app, go to **Manage → Organization → Gateways** and click **New Gateway**. Give it a name (for example the PC's location, such as "Line 2 PC"), then copy its **gateway token**, which starts with `gw_`.
+
+    Then assign your machine to this gateway, either from the gateway or under **Data Source** on the machine. See [Gateways](/manage/organization/gateways).
+  </Step>
+
+  <Step title="Install the app">
+    Download the installer for your operating system and install it on the PC. If your operating system shows a security warning the first time you open it, see [Can't Open the App?](/gateway/overview#cant-open-the-app).
+
+    See [Installing the Gateway](/gateway/overview#installing-the-gateway) for each platform.
+  </Step>
+
+  <Step title="Connect the app to Factory Flow">
+    The first time you open the app, the **Welcome** window checks the PC's specs, then asks you to connect:
+
+    1. Leave **Factory Flow Cloud** selected (or choose **Self-hosted** and enter your server's URL).
+    2. Paste your gateway token.
+    3. Click **Connect Gateway**.
+
+    Your machine now appears on the **Machines** page. If it doesn't, check it's assigned to this gateway in the web app. See [Registration](/gateway/registration) if the connection fails.
+  </Step>
+
+  <Step title="Add a connection to the machine">
+    Go to **Connections** and click **Add Connection**. Pick the machine's protocol and fill in its address and port, then save. If you don't know the address, choose **Scan Network** to find devices on your network.
+
+    Click **Test Connection** to check that the gateway can reach the machine. See [Connections](/gateway/connections) for each protocol's fields.
+
+    <Frame>
+      <img className="block dark:hidden" src="/images/gateway/quickstart-add-connection.png" alt="Add Connection form with the protocol picker and connection fields" />
+      <img className="hidden dark:block" src="/images/gateway/quickstart-add-connection-dark.png" onError={(e) => { e.currentTarget.src = "/images/gateway/quickstart-add-connection.png"; }} alt="Add Connection form with the protocol picker and connection fields" />
+    </Frame>
+  </Step>
+
+  <Step title="Map the machine's data points">
+    Go to **Machines** and open your machine. For each data point (such as **Part Count Good**), click it, choose the connection, and pick the address that holds the value. Use **Read value** to check you've picked the right one.
+
+    The editor shows what will be sent to Factory Flow before you save. If the raw value needs adjusting (for example × 0.1), add a [conversion](/gateway/machines/conversions). See [Mapping Data Points](/gateway/machines/mapping).
+
+    <Frame>
+      <img className="block dark:hidden" src="/images/gateway/quickstart-map-data-point.png" alt="Mapping editor showing the value read from the machine and what will be sent to Factory Flow" />
+      <img className="hidden dark:block" src="/images/gateway/quickstart-map-data-point-dark.png" onError={(e) => { e.currentTarget.src = "/images/gateway/quickstart-map-data-point.png"; }} alt="Mapping editor showing the value read from the machine and what will be sent to Factory Flow" />
+    </Frame>
+  </Step>
+
+  <Step title="Start collecting">
+    Go to the **Dashboard** and click **Start** on the **Collector** in the bar at the top. The gateway starts reading your machine and sending its data to Factory Flow.
+
+    <Tip>
+      Turn on **Auto-start collector on app launch** in [Settings → Collector](/gateway/settings/collector), and **Run on system startup** in [Settings → Application](/gateway/settings/application#general), so collection resumes on its own after the PC restarts.
+    </Tip>
+  </Step>
+
+  <Step title="Check the data is arriving">
+    On the gateway's **Dashboard**, every part of the bar at the top should be green, and your machine should show as **Live** on the **Machines** page.
+
+    Then open **Monitor → Analytics** in the Factory Flow web app and select your machine. Data appears within a few seconds.
+
+    <Frame>
+      <img className="block dark:hidden" src="/images/gateway/quickstart-dashboard-live.png" alt="Gateway dashboard with the collector running and all health segments green" />
+      <img className="hidden dark:block" src="/images/gateway/quickstart-dashboard-live-dark.png" onError={(e) => { e.currentTarget.src = "/images/gateway/quickstart-dashboard-live.png"; }} alt="Gateway dashboard with the collector running and all health segments green" />
+    </Frame>
+  </Step>
+</Steps>
+
+You can close the window. The gateway keeps collecting from the [system tray](/gateway/system-tray).
+
+## Something Not Working?
+
+| Problem | Where to look |
+|---------|---------------|
+| The app won't connect to Factory Flow | [Registration](/gateway/registration#after-registration) |
+| The machine doesn't appear in the app | Check it's assigned to this gateway in **Manage → Organization → Gateways**. |
+| The connection won't connect | [Troubleshooting](/gateway/troubleshooting) |
+| The machine isn't **Live** | [Machine Health](/gateway/machines#machine-health) explains each status. |
+| Data isn't showing in Factory Flow | Check the **Dashboard** for errors, and the [logs](/gateway/logs). |
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Add more machines" icon="cpu" href="/gateway/machines">
+    Copy a mapping from one machine to the next to set up similar machines quickly.
+  </Card>
+  <Card title="Catch bad values" icon="shield-check" href="/gateway/machines/checks">
+    Stop wrong readings from reaching Factory Flow.
+  </Card>
+</CardGroup>

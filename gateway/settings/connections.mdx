@@ -13,6 +13,11 @@ Settings for protocol integrations that need gateway-level configuration beyond 
 | **Library status** | A live check (with a **Recheck** button) showing whether the main and Ethernet libraries were found. |
 | **Supported CNC models** | The Fanuc CNC model-specific libraries found in the directory. A notice appears on Windows if none were found. |
 
+<Frame>
+  <img className="block dark:hidden" src="/images/gateway/settings-focas.png" alt="FOCAS settings with library directory, library status, and supported CNC models" />
+  <img className="hidden dark:block" src="/images/gateway/settings-focas-dark.png" onError={(e) => { e.currentTarget.src = "/images/gateway/settings-focas.png"; }} alt="FOCAS settings with library directory, library status, and supported CNC models" />
+</Frame>
+
 <Note>
   FOCAS is supported on **Windows and Linux only**. On other platforms, this section shows a notice that FOCAS isn't available instead.
 </Note>

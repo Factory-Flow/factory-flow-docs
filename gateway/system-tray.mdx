@@ -4,7 +4,7 @@ icon: "app-window-mac"
 description: "Factory Flow Gateway keeps collecting data from the system tray, even when the main window is closed."
 ---
 
-Factory Flow Gateway is designed to run unattended. Closing or minimizing the main window doesn't stop data collection — the app minimizes to your system tray (or menu bar on macOS) and keeps running.
+Closing the main window doesn't stop data collection. The gateway keeps running in the system tray (the menu bar on macOS).
 
 ## Tray Menu
 
@@ -25,16 +25,17 @@ Right-click (or click, on macOS) the tray icon to access:
 
 ## Tray Icon Status
 
-The tray icon itself reflects live status at a glance, changing based on:
+The tray icon changes to show whether the collector is running, whether the gateway is connected to Factory Flow, and whether any connections have problems.
 
-- Connection to the Factory Flow server
-- The state of your configured connections
-- Whether the collector is running or stopped
+<Frame>
+  <img className="block dark:hidden" src="/images/gateway/tray-icon-states.png" alt="Tray icon in its connected, warning, error, and stopped states" />
+  <img className="hidden dark:block" src="/images/gateway/tray-icon-states-dark.png" onError={(e) => { e.currentTarget.src = "/images/gateway/tray-icon-states.png"; }} alt="Tray icon in its connected, warning, error, and stopped states" />
+</Frame>
 
 <Tip>
-  If you're troubleshooting and expect data to be flowing, check the tray icon first — it's the fastest way to confirm the collector is actually running without opening the main window.
+  If data isn't arriving in Factory Flow, check the tray icon first. It's the fastest way to see whether the collector is running.
 </Tip>
 
 <Note>
-  If you enabled **Run on system startup** and **Launch app minimized** in [Application → General](/gateway/settings/application#general), Factory Flow Gateway will launch directly to the tray after a reboot with no window ever appearing.
+  To have the gateway start in the tray after a reboot, turn on **Run on system startup** and **Launch app minimized** in [Settings → Application](/gateway/settings/application#general).
 </Note>

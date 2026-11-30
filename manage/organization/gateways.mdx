@@ -1,14 +1,22 @@
 ---
 title: "Gateways"
 icon: "router"
-description: "Register and manage Factory Flow Gateway devices that collect data from your machines."
+description: "Create gateways for Factory Flow Gateway, get their tokens, and see which version each one runs."
 ---
 
-Gateways are the IoT devices or edge computers that collect data from your machines and forward it to Factory Flow. Each gateway needs to be registered here before it can send data.
+[Factory Flow Gateway](/gateway/overview) is a desktop app that runs on a PC on your plant network and sends your machines' data to Factory Flow. Each PC running it needs a gateway here.
 
-To register a gateway, click **New Gateway**, give it a name and description, and save. You'll receive a unique identifier to configure on the gateway device itself.
+## Adding a Gateway
+
+1. Click **New Gateway**, give it a name and an optional description, and save.
+2. Copy its **gateway token** (it starts with `gw_`).
+3. Paste the token into the Factory Flow Gateway app. See [Registration](/gateway/registration).
+
+Then assign machines to the gateway, so they appear in the app ready to map.
 
 <Frame>
-  <img className="block dark:hidden" src="/images/manage/org-gateways.png" alt="Gateways list showing registered gateway devices with their unique identifiers and status" />
-  <img className="hidden dark:block" src="/images/manage/org-gateways-dark.png" onError={(e) => { e.currentTarget.src = "/images/manage/org-gateways.png"; }} alt="Gateways list showing registered gateway devices with their unique identifiers and status" />
+  <img className="block dark:hidden" src="/images/manage/org-gateways.png" alt="Gateways list showing each gateway with its status and version" />
+  <img className="hidden dark:block" src="/images/manage/org-gateways-dark.png" onError={(e) => { e.currentTarget.src = "/images/manage/org-gateways.png"; }} alt="Gateways list showing each gateway with its status and version" />
 </Frame>
+
+The **Version** column shows which version of the app each gateway is running, so you can see which ones need [updating](/gateway/updates).

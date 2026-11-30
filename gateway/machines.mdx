@@ -5,13 +5,11 @@ icon: "cpu"
 description: "Map data from your connections to the machines assigned to your gateway."
 ---
 
-Once you have one or more working [connections](/gateway/connections), the next step is telling Factory Flow Gateway which piece of data from which connection corresponds to which value on which machine.
-
-This mapping step is the same guided, point-and-click process regardless of which protocol a machine's connection uses — which is what lets you scale from a handful of machines to hundreds without needing someone who can write custom integration code for each one.
+Once you have working [connections](/gateway/connections), tell the gateway which value from which connection goes to each machine's data points. This is called **mapping**, and it works the same way for every protocol.
 
 ## Machines Come From the Web App
 
-Machines are created and managed in the Factory Flow web app, not in the gateway app itself. Once a machine is assigned to your gateway (in **Manage → Organization → Gateways**, or from the machine's own Data Source settings), it automatically appears in Factory Flow Gateway — there's no separate step to create it locally.
+You don't create machines in the gateway. Create them in the Factory Flow web app and assign them to this gateway (in **Manage → Organization → Gateways**, or in the machine's Data Source settings). They then appear in the gateway automatically.
 
 Each machine carries a **schema**: the list of data points Factory Flow expects from it (for example, part counts or spindle speed), each with a defined type: integer, float, boolean, or string. Each data point is also treated as a **counter** (only goes up, like a part count), a **measurement** (goes up and down, like a temperature), or a **state** (a label or flag, like RUNNING or door open), which decides which [checks](/gateway/machines/checks) are offered for it.
 
@@ -33,6 +31,11 @@ Each machine shows a health status so you can see at a glance which ones need at
 | **Not configured** | The machine has no enabled mappings yet. |
 | **Disabled** | Collection for this machine is turned off on this gateway. |
 
+<Frame>
+  <img className="block dark:hidden" src="/images/gateway/machines-health-list.png" alt="Machines list showing each machine's health status with a status filter" />
+  <img className="hidden dark:block" src="/images/gateway/machines-health-list-dark.png" onError={(e) => { e.currentTarget.src = "/images/gateway/machines-health-list.png"; }} alt="Machines list showing each machine's health status with a status filter" />
+</Frame>
+
 ## The Flow View
 
 Open a machine to see its mappings as a diagram: the connections that feed it on the left, the machine's data points on the right (grouped by category, such as Production), and a line for each mapping between them. Lines are colored by the connection's live status and dashed when a mapping is switched off. Each data point card shows its latest value, and a warning if that value can't be sent.
@@ -45,8 +48,8 @@ Connections that this machine doesn't use yet are listed in a collapsible sectio
 - **Edit a mapping.** Click a data point card to open the [mapping editor](/gateway/machines/mapping).
 
 <Frame>
-  <img className="block dark:hidden" src="/images/gateway/machines-list.png" alt="Machine flow view with connections on the left, data points on the right, and a line for each mapping" />
-  <img className="hidden dark:block" src="/images/gateway/machines-list-dark.png" onError={(e) => { e.currentTarget.src = "/images/gateway/machines-list.png"; }} alt="Machine flow view with connections on the left, data points on the right, and a line for each mapping" />
+  <img className="block dark:hidden" src="/images/gateway/machine-flow-view.png" alt="Machine flow view with connections on the left, data points on the right, and a line for each mapping" />
+  <img className="hidden dark:block" src="/images/gateway/machine-flow-view-dark.png" onError={(e) => { e.currentTarget.src = "/images/gateway/machine-flow-view.png"; }} alt="Machine flow view with connections on the left, data points on the right, and a line for each mapping" />
 </Frame>
 
 The machine's **actions menu** also has **Enable all mappings**, **Disable all mappings**, **Copy from another machine**, and **Clear all mappings**.

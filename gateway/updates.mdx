@@ -4,7 +4,7 @@ icon: "refresh-cw"
 description: "How Factory Flow Gateway checks for and installs updates, what it needs from your network, and how to update gateways on restricted or isolated networks."
 ---
 
-Factory Flow Gateway checks for new versions on its own and tells you when one is available. On most networks there's nothing to set up. This page explains how that works, which network access it needs, and what to do when a gateway runs on a network without internet access.
+The gateway checks for new versions on its own and tells you when one is available. On most networks there's nothing to set up. This page covers what network access it needs, and how to update gateways on networks without internet access.
 
 ## How Updates Work
 
@@ -14,6 +14,11 @@ Factory Flow Gateway checks for new versions on its own and tells you when one i
 - Restarting briefly stops the collector. Data waiting to be sent is kept in the gateway's queue and sent once it's running again.
 
 Your connections, mappings, settings, and logs are stored separately from the app itself, so updating never affects them.
+
+<Frame>
+  <img className="block dark:hidden" src="/images/gateway/update-ready-banner.png" alt="Update ready banner at the top of the window with a Restart Now button" />
+  <img className="hidden dark:block" src="/images/gateway/update-ready-banner-dark.png" onError={(e) => { e.currentTarget.src = "/images/gateway/update-ready-banner.png"; }} alt="Update ready banner at the top of the window with a Restart Now button" />
+</Frame>
 
 ### Update indicators
 
@@ -38,6 +43,11 @@ The **Updates** row in **Settings → Application** shows the current status, wi
 | **Version X is available. This computer can't reach the download server…** | Your Factory Flow server confirmed an update exists, but this computer can't download it. See [Networks Without Internet Access](#networks-without-internet-access). |
 | An error message, in red | The latest check failed. See [Troubleshooting](#troubleshooting). Checks retry automatically every day. |
 | **Neither this computer nor your Factory Flow server can reach the download server…** (in grey) | Expected on an [isolated network](#fully-isolated-networks), so it isn't shown as an error. Update the gateway manually. |
+
+<Frame>
+  <img className="block dark:hidden" src="/images/gateway/updates-row.png" alt="Updates row in Settings, Application showing update status and last checked time" />
+  <img className="hidden dark:block" src="/images/gateway/updates-row-dark.png" onError={(e) => { e.currentTarget.src = "/images/gateway/updates-row.png"; }} alt="Updates row in Settings, Application showing update status and last checked time" />
+</Frame>
 
 ---
 
@@ -94,11 +104,9 @@ If an update is available:
 
 ### Fully isolated networks
 
-If your Factory Flow server is [self-hosted](/self-hosted/overview) on a network that also has no internet access, neither the gateway nor the server can check for updates. The **Updates** row shows:
+If your Factory Flow server is [self-hosted](/self-hosted/overview) on a network that also has no internet access, neither the gateway nor the server can check for updates, and the **Updates** row says so.
 
-> Neither this computer nor your Factory Flow server can reach the download server, so updates can't be checked automatically on this network.
-
-In this setup, plan to update gateways manually. Check the [Gateway changelog](/changelog/gateway) for new versions, download the installer on a computer with internet access, and [install it manually](#installing-an-update-manually). The **Version** column in [Manage → Organization → Gateways](/manage/organization/gateways) shows which version each gateway is running, so you can see which ones need updating.
+In this setup, update gateways manually. Check the [Gateway changelog](/changelog/gateway) for new versions, download the installer on a computer with internet access, and [install it manually](#installing-an-update-manually). The **Version** column in [Manage → Organization → Gateways](/manage/organization/gateways) shows which version each gateway is running, so you can see which ones need updating.
 
 ### If updates stop being checked
 
@@ -107,9 +115,7 @@ A single failed check is normal: it's retried the next day. If the gateway hasn'
 - The **Updates** row turns **amber** and says how many days it's been.
 - An **amber dot** appears on **Settings** in the sidebar and on the **Application** section.
 
-Installing a new version, including [manually](#installing-an-update-manually), counts as checking for updates and restarts the 14-day count. On an isolated network, keeping gateways updated by hand is enough to keep the warning away.
-
-Use the [Connectivity panel](#checking-connectivity) to see what's blocked, or switch to manual updates if the gateway is on an isolated network.
+Use the [Connectivity panel](#checking-connectivity) to see what's blocked. Installing a new version, including [manually](#installing-an-update-manually), also resets the 14-day count.
 
 ---
 
@@ -153,7 +159,6 @@ When a check fails, the **Updates** row says which routes were tried. Click **Se
 | **Couldn't reach the download server.** | This computer can't reach `downloads.factoryflow.io`, and there was no other way to check. | Ask your IT team to allow `downloads.factoryflow.io` on port 443, or update manually. |
 | **Couldn't reach the download server or your Factory Flow server.** | Neither address can be reached. The gateway is probably offline. Data isn't being sent either. | Check the gateway computer's network connection and the [Connectivity panel](#checking-connectivity). |
 | **Couldn't reach the download server, and your Factory Flow server couldn't check for updates either.** | The Factory Flow server was reached but returned an error. | Try **Check for Updates** again later. If it continues, contact [support](mailto:support@factoryflow.io). |
-| **Neither this computer nor your Factory Flow server can reach the download server…** | You're on an isolated network. | See [Fully isolated networks](#fully-isolated-networks). |
 
 <Tip>
   When contacting support, include the gateway version from the **Version** row in **Settings → Application → About**, and the error from **See logs**.

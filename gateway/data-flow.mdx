@@ -1,26 +1,21 @@
 ---
 title: "Data Flow"
 icon: "cloud-upload"
-description: "How Factory Flow Gateway queues and forwards collected data, and how it survives network interruptions."
+description: "What happens to a value between your machine and Factory Flow, and why network outages don't lose data."
 ---
 
-Factory Flow Gateway is built so that a flaky network connection or an app restart never means lost data.
+Every value the gateway reads goes through the same steps on its way to Factory Flow:
 
-## Converted and Checked First
+1. **Read** from the machine over its [connection](/gateway/connections).
+2. **Converted and checked**, using the [conversions](/gateway/machines/conversions) and [checks](/gateway/machines/checks) on its mapping. A value that fails a blocking check, or comes from a failed read, is dropped and shows as a problem on the machine and the [Dashboard](/gateway/dashboard). Values skipped with **Skip when…** aren't treated as problems.
+3. **Saved to a queue on disk**, before anything is sent.
+4. **Sent in batches** every few seconds, compressed by default. A batch that fails to send is retried, not dropped.
 
-Before a value is queued, it goes through the [conversions and checks](/gateway/machines/conversions) set on its mapping. Conversions change it (for example × 0.1, or "RUN" → 1), then checks decide whether it's sent. A value that fails a blocking check, fails its type check, or comes from a failed read is dropped instead of sent, and shows as a problem on the machine and in the [Dashboard](/gateway/dashboard). Values skipped on purpose with **Skip when…** aren't treated as problems.
+Because values are saved before they're sent, a network outage or a restart of the app or PC doesn't lose data. Once the connection is back, the queue is sent.
 
-## Local Queue First
+## Checking the Queue
 
-Every data point the collector reads is saved to a **durable local queue** before anything is sent anywhere. If the network drops, or the app itself restarts, points already collected are safe on disk and will still be forwarded once things recover.
-
-## Batching and Forwarding
-
-Queued points are batched and forwarded to Factory Flow on a **configurable interval** rather than one at a time. If a forwarding attempt fails, the gateway retries with backoff rather than dropping the batch. Forwarding can optionally use **compression** to reduce bandwidth usage.
-
-## Inspecting and Clearing the Queue
-
-If you need to check how much data is pending, or clear it out, you can do so from **Settings → Collector**. See [Settings](/gateway/settings/collector) for the related settings.
+**Settings → Collector** shows how much data is waiting to be sent, and lets you change how often it's sent and how large the queue can grow. See [Collector settings](/gateway/settings/collector).
 
 <Frame>
   <img className="block dark:hidden" src="/images/gateway/pending-queue.png" alt="Pending queue view showing queued data points with options to inspect or clear them" />
@@ -28,5 +23,5 @@ If you need to check how much data is pending, or clear it out, you can do so fr
 </Frame>
 
 <Tip>
-  A steadily growing pending queue usually means data is being collected faster than it can be forwarded — check your network connectivity and the [Dashboard](/gateway/dashboard) for connection or forwarding errors.
+  A queue that keeps growing means data is being collected faster than it can be sent. Check the gateway's connection to the server on the [Dashboard](/gateway/dashboard).
 </Tip>

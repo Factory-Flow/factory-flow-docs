@@ -5,8 +5,6 @@ icon: "database"
 description: "Set up read-only SQL Server, PostgreSQL, MySQL, and InfluxDB connections."
 ---
 
-Every polled protocol accepts a **poll interval** from 100 ms to 24 hours. Fields marked optional can be left blank to use the default. For adding, testing, and exploring a connection, see [Connections](/gateway/connections#managing-connections).
-
 Database connections let the gateway read production data that already lands in an MES, historian, or OEE database. They are always **read-only**; see [Database connections are read-only](#database-connections-are-read-only) below.
 
 ## SQL Server, PostgreSQL, and MySQL / MariaDB
@@ -49,17 +47,12 @@ Reads time-series data from InfluxDB. The query language depends on the version.
 
 ---
 
----
-
 ## Database Connections Are Read-Only
 
-The gateway only ever reads from databases. It never writes to them. Every saved query is checked before every run, in layers:
+The gateway only ever reads from databases. Every query is checked before it runs, and anything other than a single read (`SELECT`, or `SHOW` in InfluxQL) is refused. The database session is also opened as read-only where the database supports it, so a write would be refused by the database itself.
 
-1. **A strict read-only check**, also shown live in the connection form. SQL must be a single `SELECT`. InfluxQL must be a `SELECT` or `SHOW`, and Flux can't call `to()` or import packages that write or send data.
-2. **A full parse** of SQL queries with the database's own grammar. A query that can't be parsed is refused.
-3. **The database itself refuses writes.** PostgreSQL queries run in a read-only transaction, MySQL queries in a read-only session and transaction, and SQL Server queries in a transaction that is always rolled back. InfluxDB 1.x queries use `GET`, which InfluxDB only allows for reads.
-4. **Test Connection** runs every saved query once and **warns you** if the database account is able to write.
+**Test Connection** warns you if the database account is able to write.
 
 <Tip>
-  Even with these safeguards, give the gateway its own **read-only** database account or token. It's the simplest way to guarantee it can't change anything.
+  Give the gateway its own **read-only** database account or token. It's the simplest way to guarantee it can't change anything.
 </Tip>

@@ -34,6 +34,11 @@ Data collected but not yet sent to the server:
 - **Oldest waiting since** — shown while anything is queued.
 - **Retrying** — the number of batches being retried, and the maximum attempts per batch. Shown only while a retry is in progress.
 
+<Frame>
+  <img className="block dark:hidden" src="/images/gateway/settings-collector.png" alt="Collector settings with behavior toggles, sending options, and outbound queue stats" />
+  <img className="hidden dark:block" src="/images/gateway/settings-collector-dark.png" onError={(e) => { e.currentTarget.src = "/images/gateway/settings-collector.png"; }} alt="Collector settings with behavior toggles, sending options, and outbound queue stats" />
+</Frame>
+
 <Warning>
   **Clear Queue** permanently discards all unsent data in the queue. Use it only if you don't need that data forwarded.
 </Warning>

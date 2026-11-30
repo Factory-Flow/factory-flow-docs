@@ -19,6 +19,11 @@ General app behavior, information about this computer, and help links.
 
 Below the General card, **Restart** (under **Restart application**) stops the collector and restarts the app.
 
+<Frame>
+  <img className="block dark:hidden" src="/images/gateway/settings-application-general.png" alt="Application settings General card with startup, theme, network, and database rows" />
+  <img className="hidden dark:block" src="/images/gateway/settings-application-general-dark.png" onError={(e) => { e.currentTarget.src = "/images/gateway/settings-application-general.png"; }} alt="Application settings General card with startup, theme, network, and database rows" />
+</Frame>
+
 ## About
 
 The first card covers the installed app and its updates:
@@ -26,32 +31,29 @@ The first card covers the installed app and its updates:
 | Row | Description |
 |-----|-------------|
 | **Updates** | The current update status and when updates were last checked successfully, with a **Check for Updates** button. When an update needs to be installed manually, **Download Update** and **Copy Link** buttons appear. A blue dot means an update is available; an amber dot means updates haven't been checked successfully in 14 days. See [Updates](/gateway/updates). |
-| **Version** | The installed version — click it for the changelog. If you're running a beta build, a **Beta** badge appears with a tooltip containing a support email. |
+| **Version** | The installed version. Click it to see the changelog. |
 
 The second card holds **System requirements** (see below) and **Licenses**: **View Licenses** opens the Factory Flow Gateway license agreement and the licenses for the open source software it includes.
 
+<Frame>
+  <img className="block dark:hidden" src="/images/gateway/settings-application-about.png" alt="About cards showing update status, version, system requirements, and licenses" />
+  <img className="hidden dark:block" src="/images/gateway/settings-application-about-dark.png" onError={(e) => { e.currentTarget.src = "/images/gateway/settings-application-about.png"; }} alt="About cards showing update status, version, system requirements, and licenses" />
+</Frame>
+
 ## Help & Support
 
-| Row | Description |
-|-----|-------------|
-| **Website** | Opens factoryflow.io. |
-| **Documentation** | Opens these docs. |
-| **Report an issue** | Opens an email to Factory Flow support, pre-filled with your gateway version and system details. |
+Links to the Factory Flow website and these docs, and **Report an issue**, which opens an email to support with your gateway version and system details filled in.
 
 ## Network
 
-Click **View Details** on the **Network** row to see read-only, copyable network details for this computer's primary interface:
-
-- **IP address**
-- **Hostname**
-- **Interface** — the primary network interface in use.
-- **Subnet**
-- **MAC**
-- **IPv6**
-
-An **Open Network Settings** link deep-links into the OS's network panel (macOS and Windows only). The details also list every network interface on the machine, with the primary one badged.
+Click **View Details** on the **Network** row to see this PC's IP address, hostname, subnet, and MAC address, ready to copy, plus every network interface on the PC.
 
 A **Connectivity** panel at the top of the details shows whether the gateway can reach your **Factory Flow server** and the **Update server**, with response times. Use it to check whether a firewall is blocking either one. See [Updates → Checking connectivity](/gateway/updates#checking-connectivity).
+
+<Frame>
+  <img className="block dark:hidden" src="/images/gateway/settings-network-details.png" alt="Network details with connectivity panel, IP address, hostname, interface, and all network interfaces" />
+  <img className="hidden dark:block" src="/images/gateway/settings-network-details-dark.png" onError={(e) => { e.currentTarget.src = "/images/gateway/settings-network-details.png"; }} alt="Network details with connectivity panel, IP address, hostname, interface, and all network interfaces" />
+</Frame>
 
 ## Database
 
@@ -67,6 +69,11 @@ Click **View Details** on the **Database** row to open the database details:
   Full backups run automatically once a day. Only the **14 most recent** backups are kept — older ones are deleted automatically.
 </Info>
 
+<Frame>
+  <img className="block dark:hidden" src="/images/gateway/settings-database-details.png" alt="Database details with location, automatic daily backups toggle, and backup actions" />
+  <img className="hidden dark:block" src="/images/gateway/settings-database-details-dark.png" onError={(e) => { e.currentTarget.src = "/images/gateway/settings-database-details.png"; }} alt="Database details with location, automatic daily backups toggle, and backup actions" />
+</Frame>
+
 **View Backups** opens a list of every retained backup, grouped by day, with per-backup **Reveal**, **Export**, and **Delete** actions, plus the backups folder location. From there you can also **Delete All Backups**. To restore one, use [Restore from backup](/gateway/settings/danger-zone) in the Danger Zone.
 
 <Warning>
@@ -76,3 +83,8 @@ Click **View Details** on the **Database** row to open the database details:
 ## System Requirements
 
 The **System requirements** row shows whether this computer meets the recommended specs. **View Details** opens a pass/fail checklist (CPU, RAM, disk, and similar) comparing the recommended values against what's detected on this machine, with when it was last checked. This is the same check that runs on first launch — see [Overview](/gateway/overview#first-launch).
+
+<Frame>
+  <img className="block dark:hidden" src="/images/gateway/system-requirements-details.png" alt="System requirements checklist comparing recommended and detected CPU, RAM, and disk" />
+  <img className="hidden dark:block" src="/images/gateway/system-requirements-details-dark.png" onError={(e) => { e.currentTarget.src = "/images/gateway/system-requirements-details.png"; }} alt="System requirements checklist comparing recommended and detected CPU, RAM, and disk" />
+</Frame>

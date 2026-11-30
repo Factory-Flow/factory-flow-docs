@@ -43,7 +43,12 @@ Click **New Machine** to open the machine editor. Fill out the tabs below.
 
 ### Data Source Tab
 
-The Data Source tab is where you configure how Factory Flow receives data from the machine. Select the connector type that matches your setup, then fill in the connection details.
+Choose how the machine's data reaches Factory Flow:
+
+| Data source | Use it when | Setup |
+|-------------|-------------|-------|
+| **Factory Flow Gateway** | The machine speaks an industrial protocol (OPC-UA, Modbus, Siemens S7, MQTT, and others), or its data is in an MES or historian database. | Create a gateway in [Manage → Organization → Gateways](/manage/organization/gateways), install the [gateway app](/gateway/overview), and assign this machine to the gateway. |
+| **Factory Flow API** | You already send data from your own software, such as Node-RED or a script. | Create an [API token](/manage/organization/api-tokens) with **Read & Write** access and post readings to the [API](/api/introduction). |
 
 <Frame>
   <img className="block dark:hidden" src="/images/configure/machine-edit-data-source.png" alt="Machine Data Source tab showing connector type selector and connection settings" />
@@ -51,7 +56,7 @@ The Data Source tab is where you configure how Factory Flow receives data from t
 </Frame>
 
 <Note>
-  Data source configuration is set up once per machine. If you need help connecting a specific machine type or protocol, contact support.
+  Need help connecting a specific machine? Contact [support](mailto:support@factoryflow.io).
 </Note>
 
 ### Analytics Tab

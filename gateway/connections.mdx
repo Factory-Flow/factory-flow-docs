@@ -5,13 +5,13 @@ icon: "cable"
 description: "Connect the gateway to your machines, PLCs, brokers, web APIs, and databases."
 ---
 
-A **Connection** is a link from Factory Flow Gateway to one machine, control system, message broker, web API, or database. Each connection uses one **protocol**, which is the "language" that machine or system speaks.
+A **connection** links the gateway to one machine, PLC, message broker, web API, or database, using the **protocol** that equipment speaks.
 
-You don't need to know these protocols in depth to set one up. You need the connection details (address, port, credentials) for your equipment, which your machine builder, integrator, or plant IT team can usually provide. The sections below explain what each protocol is in plain terms and which fields you fill in.
+You don't need to know the protocol in depth. You need the equipment's connection details (address, port, and any credentials), which your machine builder, integrator, or IT team can usually give you.
 
 ## Supported Protocols
 
-When you add a connection, protocols are grouped into four kinds. You can filter by kind or search by name. Each kind has its own page with the fields to fill in:
+Protocols are grouped into four kinds. Each kind has its own page with the fields to fill in.
 
 | Kind | Protocol | What it is |
 |------|----------|------------|
@@ -20,7 +20,7 @@ When you add a connection, protocols are grouped into four kinds. You can filter
 | | **Modbus** | One of the oldest and most widely supported industrial protocols, used to read data directly from a device's memory registers. |
 | | **EtherNet/IP** | An industrial networking protocol (built on CIP, the Common Industrial Protocol) used by Rockwell Automation / Allen-Bradley PLCs. |
 | | **MTConnect** | An open data standard for manufacturing equipment, where a machine (or an "agent" in front of it) publishes standardized production data. |
-| | **FOCAS** | Fanuc's protocol (Fanuc Open CNC API Specification) for reading data directly from Fanuc CNC controllers. |
+| | **FOCAS** | Fanuc's protocol for reading Fanuc CNC controllers. New FOCAS connections are **Coming soon**. |
 | [**Streaming**](/gateway/connections/streaming) | **MQTT** | A lightweight messaging protocol where devices publish data to a central "broker" and other systems subscribe to receive it. |
 | | **WebSocket** | A persistent connection over which a server streams messages to the gateway as they happen. |
 | [**Web APIs**](/gateway/connections/web-apis) | **HTTP** | The protocol the web runs on. Used here to poll a REST API, or to receive data pushed to the gateway as a webhook. |
@@ -29,10 +29,6 @@ When you add a connection, protocols are grouped into four kinds. You can filter
 | | **PostgreSQL** | PostgreSQL and TimescaleDB databases. |
 | | **MySQL / MariaDB** | MySQL and MariaDB databases. |
 | | **InfluxDB** | Time-series data from InfluxDB 1.x, 2.x, and 3. |
-
-<Note>
-  New **FOCAS** connections are temporarily unavailable and show as **Coming soon** in the protocol picker. Existing FOCAS connections can still be opened and edited.
-</Note>
 
 <Frame>
   <img className="block dark:hidden" src="/images/gateway/connections-list.png" alt="Connections list showing configured connections and their status" />
@@ -67,8 +63,10 @@ When you add a connection, protocols are grouped into four kinds. You can filter
   <Step title="Add a connection">
     From the connections list, click **Add Connection**. You can:
 
-    - **Add manually**: pick a protocol from the protocol picker, which shows every protocol with its logo, grouped by kind (Industrial, Streaming, Web APIs, Databases) and searchable. Then fill in its fields as described on the protocol pages.
-    - **Scan Network**: let Factory Flow Gateway find devices on your network, then add connections straight from what it finds. See [Scan Network](/gateway/connections/scan-network).
+    - **Add manually**: pick a protocol (search by name or filter by kind), then fill in its fields as described on the protocol pages.
+    - **Scan Network**: let the gateway find devices on your network and add connections from what it finds. See [Scan Network](/gateway/connections/scan-network).
+
+    Polled protocols accept a **poll interval** from 100 ms to 24 hours. Optional fields can be left blank to use their default.
 
     <Frame>
       <img className="block dark:hidden" src="/images/gateway/connection-new-form.png" alt="New connection form with protocol type selector and protocol-specific fields" />
@@ -76,19 +74,18 @@ When you add a connection, protocols are grouped into four kinds. You can filter
     </Frame>
   </Step>
   <Step title="Save">
-    The form checks your settings before saving, so problems such as an out-of-range port, a missing host, or a URL with the wrong scheme are caught right away instead of showing up later as a connection error. A few other rules apply:
+    The form flags mistakes such as a missing host or an out-of-range port before saving. Also:
 
     - Connection names must be unique.
-    - Only one connection per server. If a connection to the same server already exists, add endpoints, streams, or queries to it instead of creating a second one.
-    - Only one HTTP connection can be in webhook mode.
+    - Only one connection per server. To read more from a server you already connect to, add endpoints, streams, or queries to that connection.
   </Step>
   <Step title="Test the connection">
     Use **Test Connection** to confirm the gateway can reach and sign in to the target. Testing uses the saved settings, so save your changes first.
   </Step>
   <Step title="Explore available data">
-    Once connected, use the **Explore** browser to see the topics, registers, nodes, or tags the connection can reach and read live values, which helps you find the exact address to map in [Machines](/gateway/machines).
+    Use **Explore** to browse the topics, registers, nodes, or tags the connection can reach, with live values. It's the easiest way to find the address to [map to a machine](/gateway/machines/mapping).
 
-    For connections built on documents or queries (HTTP, GraphQL, WebSocket, SQL databases, and InfluxDB), Explore shows the whole response, message, or first row so you can pick a field from it. For saved queries, you can also edit a query in place and save the change back to the connection, or save it as a new query. The panel tells you how many data points use a query, since every data point that reads from it is affected by a change.
+    For HTTP, GraphQL, WebSocket, SQL, and InfluxDB connections, Explore shows the full response, message, or first row so you can pick a field. You can also edit a saved query here; the panel shows how many data points use it, since they're all affected by the change.
 
     <Frame>
       <img className="block dark:hidden" src="/images/gateway/connection-explore.png" alt="Explore browser showing available topics, registers, or nodes for a connection" />
@@ -96,7 +93,7 @@ When you add a connection, protocols are grouped into four kinds. You can filter
     </Frame>
   </Step>
   <Step title="Edit, enable/disable, or delete">
-    Open any connection to edit its settings, view its logs, or see which machines use it. Each connection can be enabled or disabled without deleting it, or removed entirely.
+    Open a connection to edit it, view its logs, or see which machines use it. Disable a connection to pause it without losing its setup.
   </Step>
 </Steps>
 
@@ -108,10 +105,6 @@ When you add a connection, protocols are grouped into four kinds. You can filter
 
 ## Security
 
-Every protocol that supports TLS lets you supply your own CA certificate, client certificate, and client key for that connection, and choose whether to **Verify server certificate** (recommended). A few protocol-specific notes:
+Protocols that support TLS let you add a CA certificate, client certificate, and client key, and choose whether to **Verify server certificate** (recommended). OPC-UA works differently: see [OPC-UA](/gateway/connections/industrial#opc-ua).
 
-- **Modbus**: TLS only applies in **TCP** mode; RTU (serial) connections don't support it.
-- **OPC-UA**: security is set through **Security mode** and **Security policy**, plus a client certificate and private key when signing or encryption is required.
-- **MQTT, MTConnect, HTTP, GraphQL, WebSocket, SQL databases, InfluxDB**: a TLS toggle (or an `https://` / `wss://` URL) with certificate options.
-
-Each connection shows a lock icon next to its address so you can see at a glance whether the link between the gateway and the device is encrypted.
+A lock icon next to each connection's address shows whether its link is encrypted.

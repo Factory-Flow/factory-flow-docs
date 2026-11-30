@@ -5,8 +5,6 @@ icon: "factory"
 description: "Set up OPC-UA, Siemens S7, Modbus, EtherNet/IP, MTConnect, and FOCAS connections."
 ---
 
-Every polled protocol accepts a **poll interval** from 100 ms to 24 hours. Fields marked optional can be left blank to use the default. For adding, testing, and exploring a connection, see [Connections](/gateway/connections#managing-connections).
-
 ## OPC-UA
 
 Common on modern PLCs, SCADA systems, and industrial software that need a secure, standardized way to exchange data.
@@ -45,9 +43,7 @@ When you map a data point, an address builder lets you pick the memory area (**D
   - **Optimized block access** must be turned off on every data block you read, so its values have fixed offsets.
 </Warning>
 
-<Note>
-  S7 connections are **read-only**. The gateway's S7 driver has no way to write to the PLC.
-</Note>
+S7 connections are **read-only**. The gateway can't write to the PLC.
 
 ## Modbus (TCP or RTU)
 
@@ -59,11 +55,7 @@ Common on PLCs, VFDs/drives, and legacy industrial controllers, especially older
 | **Host** | The device's network address (TCP mode). |
 | **Port** | The port to connect to (TCP mode). |
 | **Unit ID** | The Modbus unit/slave identifier, `0`–`255`. |
-| **Use TLS** | Modbus/TCP Security (TCP mode only). When the port is still on its default, turning TLS on switches it from `502` to `802`. |
-
-<Note>
-  TLS and certificate options are only available in **TCP** mode. RTU (serial) connections don't support TLS.
-</Note>
+| **Use TLS** | TCP mode only; RTU (serial) doesn't support TLS. Turning it on changes a default port of `502` to `802`. |
 
 ## EtherNet/IP
 
@@ -103,9 +95,7 @@ Used with Fanuc-controlled CNC machines, connected over Ethernet.
 | **Timeout (ms)** | How long to wait when connecting. |
 
 <Warning>
-  New FOCAS connections are temporarily unavailable (**Coming soon**). Where FOCAS is available, it runs on **Windows and Linux only**, and needs the FOCAS library configured in [Settings → Connections](/gateway/settings/connections). The app checks for the library and tells you if it's missing or if your platform isn't supported.
+  New FOCAS connections are temporarily unavailable (**Coming soon**). Existing ones can still be edited. FOCAS runs on **Windows and Linux only** and needs the Fanuc library set up in [Settings → Connections](/gateway/settings/connections).
 </Warning>
 
-<Note>
-  FOCAS connections are **read-only**. Factory Flow Gateway never sends commands to the CNC controller.
-</Note>
+FOCAS connections are **read-only**. The gateway never sends commands to the CNC controller.

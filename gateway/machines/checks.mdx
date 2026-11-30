@@ -22,8 +22,18 @@ You can also turn on checks suited to the kind of data point:
 
 For each check, **When it fails** sets whether the value is **blocked** (not sent) or only **flagged** with a warning and still sent. Defaults depend on the data point; **Reset to default** puts every check back.
 
+<Frame>
+  <img className="block dark:hidden" src="/images/gateway/checks-editor.png" alt="Checks editor showing always-on checks and optional checks with their When it fails setting" />
+  <img className="hidden dark:block" src="/images/gateway/checks-editor-dark.png" onError={(e) => { e.currentTarget.src = "/images/gateway/checks-editor.png"; }} alt="Checks editor showing always-on checks and optional checks with their When it fails setting" />
+</Frame>
+
 <Tip>
   When a value fails a check, the editor suggests **Possible fixes**: conversions that would make it pass, such as **Round** for 12.7 where a whole number is expected, or **Counter rollover** for a counter that wrapped from 65535 to 2. Each suggestion is tried on the actual value first and is only shown if it really fixes the problem. Nothing is applied until you choose it.
 </Tip>
+
+<Frame>
+  <img className="block dark:hidden" src="/images/gateway/checks-possible-fixes.png" alt="Failed check with suggested Possible fixes such as Round or Counter rollover" />
+  <img className="hidden dark:block" src="/images/gateway/checks-possible-fixes-dark.png" onError={(e) => { e.currentTarget.src = "/images/gateway/checks-possible-fixes.png"; }} alt="Failed check with suggested Possible fixes such as Round or Counter rollover" />
+</Frame>
 
 When a value is blocked or flagged, the data point's card in the flow view shows it. Hover it to see which check failed and what to look at, or choose **Review checks** to open the editor at that check.

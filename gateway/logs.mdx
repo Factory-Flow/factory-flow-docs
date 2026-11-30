@@ -35,9 +35,14 @@ Use **Export logs** to save logs to a file, for example to attach to a support r
 
 The export uses the log panel's current filters, and starts from its time range. Pick a different **Time range**, or **Custom range…** for exact start and end times.
 
+<Frame>
+  <img className="block dark:hidden" src="/images/gateway/log-export.png" alt="Export logs dialog with Text, CSV, and JSON formats and a time range picker" />
+  <img className="hidden dark:block" src="/images/gateway/log-export-dark.png" onError={(e) => { e.currentTarget.src = "/images/gateway/log-export.png"; }} alt="Export logs dialog with Text, CSV, and JSON formats and a time range picker" />
+</Frame>
+
 ## Managing Log Storage
 
-Logs can be cleaned up manually at any time, or cleared entirely, from the log panel. Automatic retention (how long logs are kept, and the maximum number of entries) is configured in [Settings → Logs](/gateway/settings/logs).
+Old logs are cleaned up automatically. To change how long they're kept, or to clear them, see [Settings → Logs](/gateway/settings/logs).
 
 <Card title="Troubleshooting" icon="life-buoy" href="/gateway/troubleshooting">
   Fixes for common connection problems, by protocol.

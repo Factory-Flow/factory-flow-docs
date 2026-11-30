@@ -8,6 +8,11 @@ Raw machine values often need a small change before they mean something: a regis
 
 Click **Add conversion** to open a picker that shows each kind with a diagram and a worked example. You can search it (for example "offset", "bit mask", or "pulse"). Each step in the list shows what it does to the current value, so you can see the effect immediately. Drag steps to reorder them, duplicate a step, or change a step to a different kind.
 
+<Frame>
+  <img className="block dark:hidden" src="/images/gateway/conversion-picker.png" alt="Add conversion picker showing each conversion kind with a diagram and worked example" />
+  <img className="hidden dark:block" src="/images/gateway/conversion-picker-dark.png" onError={(e) => { e.currentTarget.src = "/images/gateway/conversion-picker.png"; }} alt="Add conversion picker showing each conversion kind with a diagram and worked example" />
+</Frame>
+
 | Conversion | What it does |
 |------------|--------------|
 | **Multiply** | Multiply by a number, e.g. × 0.1 for a register that holds tenths. |
@@ -32,5 +37,10 @@ Click **Add conversion** to open a picker that shows each kind with a diagram an
 | **Smoothing** | Average the last few readings to calm a noisy sensor. |
 | **Counter rollover** | Keep counting past a counter's limit, e.g. a 16-bit counter going 65,535 → 0 carries on at 65,536. |
 | **Count edges** | Count a sensor's pulses, e.g. one true per part made → a part count. |
+
+<Frame>
+  <img className="block dark:hidden" src="/images/gateway/conversion-steps.png" alt="Conversion steps list showing the effect of each step on the current value" />
+  <img className="hidden dark:block" src="/images/gateway/conversion-steps-dark.png" onError={(e) => { e.currentTarget.src = "/images/gateway/conversion-steps.png"; }} alt="Conversion steps list showing the effect of each step on the current value" />
+</Frame>
 
 After conversions, the value goes through its [checks](/gateway/machines/checks).

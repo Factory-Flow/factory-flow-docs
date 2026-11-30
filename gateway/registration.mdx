@@ -4,38 +4,34 @@ icon: "key-round"
 description: "Connect Factory Flow Gateway to your organization using a gateway token."
 ---
 
-Before it can collect or forward any data, Factory Flow Gateway must be registered to your Factory Flow organization. Registration links the desktop app to a gateway record in the cloud, which is where you'll later assign machines to it.
+The gateway can't collect or send data until it's registered to your Factory Flow organization. Registering links the app to a gateway in Factory Flow, and that's where you assign machines to it.
 
 ## Getting a Gateway Token
 
-Registration requires a **gateway token** — a string that starts with `gw_`.
+You need a **gateway token**, which starts with `gw_`.
 
 1. Sign in to the Factory Flow web app.
-2. Navigate to **Manage → Organization → Gateways**.
-3. Create a new gateway (or open an existing one) and copy its token.
-
-<Note>
-  See [Gateways](/manage/organization/gateways) for how gateway records are created and managed in the web app.
-</Note>
+2. Go to **Manage → Organization → [Gateways](/manage/organization/gateways)**.
+3. Create a gateway (or open an existing one) and copy its token.
 
 ## Registering in the App
 
 <Steps>
   <Step title="Open the registration screen">
-    Open **Settings → Server**. Until the gateway is connected, it shows the **Connect to Factory Flow** form. (The **Machines** page also has a **Go to Settings** button that takes you there.)
+    The Welcome window opens it on first launch. Otherwise, go to **Settings → Server**, which shows the **Connect to Factory Flow** form until the gateway is connected.
   </Step>
   <Step title="Choose where your Factory Flow is">
-    Leave **Factory Flow Cloud** selected for the standard cloud service. If you're connecting to a self-hosted Factory Flow deployment, choose **Self-hosted** and enter your organization's **Server URL**.
+    Leave **Factory Flow Cloud** selected, unless your company runs its own Factory Flow server. In that case choose **Self-hosted** and enter its **Server URL**.
 
     <Tip>
-      If your self-hosted server's certificate was issued by an internal or private CA rather than a publicly trusted one, use the **CA certificate (optional)** field that appears under **Self-hosted** to point the gateway at that CA's certificate so it can verify the connection. This is how gateways trust a server set up with [`./factoryflow cert`](/self-hosted/ssl-and-proxies#private-ca-for-lan-only-deployments) for a LAN-only deployment — run `./factoryflow cert export` on the server, transfer the resulting file to this machine, and select it here. Leave this blank for a self-hosted server with a publicly trusted certificate.
+      If your self-hosted server uses a certificate from a private CA (for example one set up with [`./factoryflow cert`](/self-hosted/ssl-and-proxies#private-ca-for-lan-only-deployments)), run `./factoryflow cert export` on the server, copy the file to this PC, and select it under **CA certificate (optional)**. Leave it blank if the server's certificate is publicly trusted.
     </Tip>
   </Step>
   <Step title="Enter your gateway token">
     Paste the `gw_` token you copied from the web app.
   </Step>
   <Step title="Connect">
-    Click **Connect Gateway**. The app validates your token against the server and, once successful, links itself to that gateway record.
+    Click **Connect Gateway**.
   </Step>
 </Steps>
 
@@ -48,10 +44,14 @@ Registration requires a **gateway token** — a string that starts with `gw_`.
 
 ## After Registration
 
-Once registered, **Settings → Server** switches from the setup form to a live status view — connection status, organization, plan, license, assigned machines, connection security, masked token, and gateway details. See [Settings → Server](/gateway/settings/server) for the full field reference.
+Once connected, **Settings → Server** shows the connection status, your organization, license, and assigned machines. See [Settings → Server](/gateway/settings/server).
 
-If the gateway can't connect, the setting responsible is highlighted in red with a short reason: the **Server URL** when the server can't be reached, the **Gateway token** when it's invalid, expired, revoked, or locked to a different device, or the **CA certificate** when its file can't be read or the server's certificate can't be verified.
+If the gateway can't connect, the setting at fault is highlighted in red with the reason:
 
-<Note>
-  To point the gateway at a different server, rotate its token, or change its CA certificate, click **Edit** next to that field under **Settings → Server → Connection**.
-</Note>
+| Highlighted | Usual cause |
+|-------------|-------------|
+| **Server URL** | The server can't be reached from this PC. |
+| **Gateway token** | The token is invalid, expired, revoked, or already used by a different PC. |
+| **CA certificate** | The file can't be read, or the server's certificate can't be verified with it. |
+
+To change the server, token, or CA certificate later, click **Edit** next to it in **Settings → Server → Connection**.

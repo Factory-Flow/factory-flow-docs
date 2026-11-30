@@ -8,7 +8,7 @@ Follow these steps to go from a fresh account to seeing live analytics on your f
 
 <Steps>
   <Step title="Create your account">
-    Head to [app.factoryflow.app/register](https://app.factoryflow.app/register) and sign up with your work email.
+    Head to [app.factoryflow.io/register](https://app.factoryflow.io/register) and sign up with your work email.
 
     You'll receive a one-time code by email to verify your address. Enter it on the verification screen, then set your password to complete registration.
 
@@ -57,20 +57,12 @@ Follow these steps to go from a fresh account to seeing live analytics on your f
       <img className="hidden dark:block" src="/images/getting-started/create-new-machine-dark.png" onError={(e) => { e.currentTarget.src = "/images/getting-started/create-new-machine.png"; }} alt="New Machine form" />
     </Frame>
 
-    After saving, your machine will appear in the machines list. Navigate to the machine, click **Edit** and scroll down to the **Data Source** section and select the appropriate data souce for the machine.
+    Then open the machine, click **Edit**, and under **Data Source** choose how its data will reach Factory Flow:
 
-    Options are:
-    - **Factory Flow API** — Send real-time metrics using the Factory Flow ingestion endpoint. Requires an API token with read & write permissions.
-      <Note>
-        To use the Factory Flow API, you'll need an organization API token. Go to **Manage → Organization → API Tokens** and click **New Token**. Give it a name, set permissions to **Read & Write**, then copy it — it's only shown once. Use this token wherever you're sending data from (Node-RED, etc.). [See more →](/manage/organization#api-tokens)
-      </Note>
-      <Note>
-        View the full API reference to see available endpoints, request formats, and example payloads. [View API reference →](/api/introduction)
-      </Note>
-    - **Factory Flow Gateway** — Receive real-time metrics from a Factory Flow Gateway device connected to this machine.
-      <Note>
-        To use a Factory Flow Gateway, it must first be registered in your organization. Go to **Manage → Organization → Gateways** and click **New Gateway**. You'll receive a unique identifier to configure on the gateway device. [See more →](/manage/organization#gateways)
-      </Note>
+    - **Factory Flow Gateway**: install the [gateway app](/gateway/quickstart) on a PC on your plant network to read the machine over OPC-UA, Modbus, Siemens S7, and other protocols. No code needed.
+    - **Factory Flow API**: send data yourself (for example from Node-RED or a script) using an [API token](/manage/organization/api-tokens) and the [API](/api/introduction).
+
+    See [Data Source](/configure/machines#data-source-tab) for setup steps.
 
     <Frame>
       <img className="block dark:hidden" src="/images/getting-started/machine-data-source.png" alt="Data source configuration" />

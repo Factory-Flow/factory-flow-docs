@@ -340,6 +340,25 @@
                             }
                         }
                     },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
                     "402": {
                         "description": "This organization's subscription has ended (or, for self-hosted deployments, the license is missing or invalid). A subscription cancelled \"at period end\" still works until that period actually runs out.",
                         "content": {
@@ -570,6 +589,16 @@
                                     }
                                 ]
                             },
+                            "scrap_rate_thresholds": {
+                                "anyOf": [
+                                    {
+                                        "$ref": "#/components/schemas/ScrapRateThresholds"
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
                             "shift_change_detection": {
                                 "$ref": "#/components/schemas/DetectionWindow"
                             },
@@ -581,6 +610,7 @@
                             "expected_cycle_time",
                             "cycle_time_thresholds",
                             "oee_thresholds",
+                            "scrap_rate_thresholds",
                             "shift_change_detection",
                             "break_creep_detection"
                         ]
@@ -681,6 +711,24 @@
                     }
                 },
                 "title": "OeeThresholds"
+            },
+            "ScrapRateThresholds": {
+                "type": "object",
+                "properties": {
+                    "green": {
+                        "type": "number",
+                        "description": "Scrap rate (%) at or below which status is green."
+                    },
+                    "orange": {
+                        "type": "number",
+                        "description": "Scrap rate (%) at or below which status is orange; above is red."
+                    }
+                },
+                "required": [
+                    "green",
+                    "orange"
+                ],
+                "title": "ScrapRateThresholds"
             },
             "ShiftRef": {
                 "type": "object",
